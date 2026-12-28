@@ -14,6 +14,7 @@ Run everything from the τ-bench root, with this repository cloned as `research/
 | `shortcut_by_model.py` | Single-run error rates under each agent model's pass rates |
 | `qwen_analysis.py` | The main analyses on Qwen-3-32B |
 | `stronger_gate.py` | Three variants of the gate, as an example of scoring a new method on the saved runs |
+| `extra_tests.py` | A corrected per-type test compared with the gate, whether C06's effect differs between the two models, and when the gate wrongly blocks the unchanged agent |
 | `make_figures.py` | The figures |
 
 **Run on their own**

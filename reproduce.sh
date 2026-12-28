@@ -30,6 +30,7 @@ steps=(
   "shortcut_by_model.py"  # shortcut error under each agent model's pass rates
   "qwen_analysis.py"    # the main analyses on the second agent model
   "stronger_gate.py"    # three candidate gates scored on the saved runs
+  "extra_tests.py"      # corrected per-type test, C06 across models, C00 run order
   "make_figures.py"
 )
 for s in "${steps[@]}"; do

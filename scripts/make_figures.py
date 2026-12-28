@@ -20,7 +20,19 @@ import matplotlib.pyplot as plt  # noqa: E402
 RUNS = Path("research/runs")
 ANALYSIS = Path("research/analysis")
 OUT = Path("research/paper/figures")
-plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 200})
+plt.rcParams.update(
+    {
+        "font.family": "STIXGeneral",
+        "mathtext.fontset": "stix",
+        "font.size": 10,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.linewidth": 0.7,
+        "axes.prop_cycle": plt.cycler(color=["#33658a", "#d08c2e", "#7a9e7e", "#8c3b4a"]),
+        "savefig.dpi": 200,
+        "pdf.fonttype": 42,
+    }
+)
 
 
 def rows(path):
@@ -56,7 +68,6 @@ def fig1():
     ax.set_yticks(range(len(runs)), list(runs))
     ax.set_ylim(-1.2, len(runs) - 0.4)
     ax.set_xlabel("Pass rate of one run over 114 tasks (%)")
-    ax.set_title("The same agent, run 20 times", loc="left")
     save(fig, "fig1_same_agent_spread")
 
 
@@ -83,9 +94,8 @@ def fig2():
             ax.axvline(i - 0.5, color="grey", lw=0.6, ls=":")
     ax.set_xticks(list(x), [f"{c}\n{truth[c]}" for c in changes])
     ax.set_ylabel("Wrong verdicts (%)")
-    ax.set_ylim(0, 100)
-    ax.set_title("Shortcut verdict errors, by change and its true effect", loc="left")
-    ax.legend(frameon=False, loc="upper right")
+    ax.set_ylim(0, 80)
+    ax.legend(frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0))
     save(fig, "fig2_shortcut_errors")
 
 
@@ -118,11 +128,11 @@ def fig3():
     ax.axvline(0.5, color="grey", lw=0.6, ls=":")
     ax.set_xticks(range(len(worlds)), [lbl for _, lbl in worlds])
     ax.set_ylabel("Changes blocked (%)")
-    ax.set_ylim(0, 105)
-    ax.text(0, 102, "should not block", ha="center", fontsize=7)
-    ax.text(3.5, 102, "should block (hidden drop in one type; total unchanged)", ha="center", fontsize=7)
-    ax.legend(frameon=False, fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22))
-    ax.set_title("Catching regressions confined to one task type (simulation)", loc="left")
+    ax.set_ylim(0, 116)
+    ax.set_yticks(range(0, 101, 20))
+    ax.text(-0.08, 107, "should not block", ha="center", fontsize=7)
+    ax.text(3.5, 107, "should block (hidden drop in one type, total unchanged)", ha="center", fontsize=7)
+    ax.legend(frameon=False, fontsize=8, ncol=4, columnspacing=1.2, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     save(fig, "fig3_hidden_regressions")
 
 
@@ -137,14 +147,16 @@ def fig4():
         names.setdefault(int(r["tasks"]), []).append(r["task_type"])
     for n, ts in names.items():
         y = min(int(r["min_drop_10_runs"]) for r in data if int(r["tasks"]) == n)
-        ax.annotate(
-            "\n".join(ts), (n, y), fontsize=6, xytext=(0, -6), textcoords="offset points", ha="center", va="top"
-        )
+        # The smallest types sit close together, so their labels go to the left of or below the points.
+        side = {8: (-6, 2, "right", "center"), 10: (5, -6, "right", "top"), 14: (0, -15, "center", "top")}
+        dx, dy, ha, va = side.get(n, (0, -6, "center", "top"))
+        ax.annotate("\n".join(ts), (n, y), fontsize=8, xytext=(dx, dy), textcoords="offset points", ha=ha, va=va)
     ax.set_ylim(8, 42)
+    ax.set_xlim(-4, 32)
+    ax.set_xticks([8, 10, 14, 20, 24, 30])
     ax.set_xlabel("Tasks in the type")
     ax.set_ylabel("Smallest drop caught\n80% of the time (points)")
-    ax.set_title("Detection limit is set by tasks per type", loc="left")
-    ax.legend(frameon=False, title="gate budget", fontsize=7, title_fontsize=7)
+    ax.legend(frameon=False, title="gate budget", fontsize=8, title_fontsize=8)
     save(fig, "fig4_detection_limit")
 
 

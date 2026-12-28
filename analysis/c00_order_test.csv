@@ -1,0 +1,2 @@
+orders,boundary,blocked,mean_run_when_blocked,blocked_at_run_1,blocked_at_run_2,blocked_at_run_3,blocked_at_run_4,blocked_at_run_5,actual_order_blocked_at_run,actual_order_blocked_on
+30240,3.06,0.065,3.1,0.0,0.34,0.34,0.22,0.1,3,address_or_payment
