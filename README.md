@@ -43,48 +43,6 @@ Testing Gets It Wrong* by Tanu Kansal.
 
 How small a drop you can detect depends more on how many tasks a type has than on how many runs you do.
 
-## Use it on your own benchmark
-
-You need pass/fail results (1 or 0) for 10 runs of the unchanged agent, one or more runs of the
-changed agent, and a type label for each task. This example uses the saved runs for change C24, a
-switch to gpt-5.4-mini. Do the [setup below](#reproduce-the-results), save this as `gate_example.py`
-in the τ-bench root, and replace `ref`, `chg`, and `types` with your own arrays:
-
-```python
-import sys
-
-import numpy as np
-
-sys.path.insert(0, "research/scripts")
-import method_sim as ms
-
-ref = ms.load("step2-baseline")  # tasks x 10 runs of the unchanged agent
-chg = ms.load("change-C24")  # tasks x runs of the changed agent
-types = ms.task_types()  # one label per task
-budget = 5  # the most runs you will do of a change
-ms.check_runs(ref, chg, types)
-
-scopes, masks, _ = ms.scope_masks(types)
-C = ms.calibrate(ref.mean(axis=1), masks, budget, np.random.default_rng(0))
-
-for k in range(1, budget + 1):
-    effect, se = ms.stats(ref.sum(axis=1), chg[:, :k].sum(axis=1), k, masks)
-    worse = [f"{s} ({e:+.1f} points)" for s, e, z in zip(scopes, effect, effect / se) if z < -C]
-    if worse:
-        print(f"BLOCK after run {k}: {', '.join(worse)}")
-        break
-else:
-    print(f"SHIP: nothing clearly worse after {budget} runs")
-```
-
-```bash
-uv run --no-project --python 3.12 --with-requirements research/requirements.txt python gate_example.py
-```
-
-- The reference must have exactly 10 runs (`REF_ROUNDS` in `method_sim.py`); `check_runs` raises an error if not.
-- The boundary `C` depends on the benchmark, so recalibrate it for yours.
-- The gate assumes conversations are independent. If tasks share state, check that first.
-
 ## Reproduce the results
 
 This makes no model calls and takes about 1–3 minutes. You need [uv](https://docs.astral.sh/uv/).
@@ -101,6 +59,17 @@ bash research/reproduce.sh
 the committed copies, and writes the figures to `research/paper/figures/`. If something differs, see
 what changed with `git -C research diff analysis/`.
 
+## Use it on your own benchmark
+
+After the setup above, this tests one of the saved changes and prints whether to block or ship it:
+
+```bash
+uv run --no-project --python 3.12 --with-requirements research/requirements.txt python research/scripts/gate_example.py
+```
+
+To test your own agent, replace the marked lines in [`scripts/gate_example.py`](scripts/gate_example.py)
+with your pass/fail results.
+
 ## How the study works
 
 - **Benchmark:** τ-bench 2.0 retail, 114 customer-service tasks in 7 task types, with a simulated customer.
@@ -115,47 +84,11 @@ what changed with `git -C research diff analysis/`.
 
 | Path | What it is |
 |---|---|
-| `changes/CHANGES.md` | All 26 changes, with their predictions |
-| `changes/rendered/` | The exact prompt and tool descriptions the agent sees under each change |
-| `run_change.py` | Applies a change to τ-bench's standard agent and runs the normal τ-bench CLI |
-| `task_types.csv` | The type of each of the 114 tasks |
-| `runs/<condition>/per_task.csv` | Pass/fail for every task and run |
-| `runs/*.md` | Run cards: dates, models, and run health, written during the study (see `runs/README.md`) |
-| `analysis/` | Outputs of the scripts. `RESULTS.md` is working notes, not the final numbers |
-| `analysis/fault_audit/` | 50 failed conversations, each labeled with its cause (AI first pass, partly human-reviewed; see `SUMMARY.md`) |
-| `reproduce.sh`, `requirements.txt` | One-command reproduction with pinned versions |
-
-The main scripts in `scripts/`:
-
-| Script | What it does |
-|---|---|
-| `analysis.py` | Estimated effects and how often single runs give the wrong verdict |
-| `method_sim.py` | The gate, its calibration, and the simulations, including the planted hidden regressions |
-| `robustness.py`, `review_checks.py` | Replay on the real runs, intervals, and detection limits |
-| `qwen_analysis.py` | The main analyses on Qwen-3-32B |
-| `stronger_gate.py` | Three variants of the gate, as an example of scoring a new method on the saved runs |
-| `make_figures.py` | The figures |
-| `repeat_calls.py` | Repeated exchange and modify calls; needs the full conversations |
-
-## Rerun the conversations
-
-This calls paid model APIs. One full condition is 1,140 conversations and took about 2.6–2.9 hours
-with 4 in parallel. Install τ-bench v2.0.0 (`uv sync`) and set `OPENAI_API_KEY`, then run from the
-τ-bench root:
-
-```bash
-uv run python research/run_change.py C05 --render   # show what the agent sees; no model calls
-uv run python research/run_change.py C05 --check    # try 1 task, 1 run
-uv run python research/run_change.py C05            # full run: 114 tasks x 10 runs
-uv run python research/scripts/save_rounds.py change-C05
-```
-
-**Qwen-3-32B:** add `--agent qwen`. The agent is called as `openai/qwen-3-32b`, so set
-`OPENAI_BASE_URL` to an OpenAI-compatible endpoint. That setting also redirects the simulated customer
-and the graders, so the endpoint must serve those GPT models as well as Qwen.
-
-Hosted models can change over time. Before comparing new runs with these, rerun the no-change
-condition (`C00`) and check it against the saved baseline.
+| `changes/` | All 26 changes with their predictions, and the exact prompts the agent sees |
+| `runs/` | Pass/fail for every task and run, with notes on each condition |
+| `analysis/` | Results, including the audit of 50 failed conversations |
+| `scripts/` | Analysis code; see [`scripts/README.md`](scripts/README.md) |
+| `run_change.py` | Applies a change to τ-bench's agent and runs it; see [how to rerun](scripts/README.md#rerun-the-conversations) |
 
 ## Limitations
 
@@ -174,7 +107,7 @@ condition (`C00`) and check it against the saved baseline.
   title  = {Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong},
   author = {Kansal, Tanu},
   year   = {2026},
-  note   = {arXiv link coming soon}
+  note   = {Preprint}
 }
 ```
 
