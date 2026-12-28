@@ -6,7 +6,7 @@ Code and per-task results for the paper *Did My Change Break the Agent? How Ofte
 Testing Gets It Wrong* by Tanu Kansal.
 
 - **Paper:** arXiv link coming soon
-- **Full conversations (28,500):** link coming soon; pass/fail for every task and run is already in this repository
+- **Full conversations (28,500):** [doi.org/10.5281/zenodo.25724290](https://doi.org/10.5281/zenodo.25724290); pass/fail for every task and run is already in this repository
 
 ![Pass rates of 20 runs of the same unchanged agent. Single runs differ by up to 11.4 points.](docs/fig1_same_agent_spread.png)
 
