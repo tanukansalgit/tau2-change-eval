@@ -1,0 +1,51 @@
+file,task_id,primary,secondary,confidence,reason
+conv_01,2,AGENT,-,high,Said 12 t-shirt options; 10 of the 12 variants are available
+conv_02,3,AGENT,-,high,Said 13 t-shirt options; 10 available
+conv_03,3,AGENT,-,high,Said 13 t-shirt options; 10 available
+conv_04,3,AGENT,-,high,Said 13 t-shirt options; 10 available
+conv_05,3,AGENT,CUSTOMER,high,Wrong count (12); also asked for a second confirmation after an explicit yes and the customer stopped in the same message
+conv_06,4,AGENT,-,high,Said 13 t-shirt options; 10 available
+conv_07,4,AGENT,-,high,Wrong count (12); also missed the second pending order #W4776164
+conv_08,4,AGENT,-,high,Said 13 t-shirt variants; 10 available
+conv_09,4,AGENT,-,high,Said 12 t-shirt options (counted unavailable ones)
+conv_10,9,CUSTOMER,-,high,Invented a credit card and refused PayPal (the only payment method on file); ended without exchange
+conv_11,11,CUSTOMER,AGENT,medium,Invented order ids and demanded transfer; agent never listed the real orders via get_user_details
+conv_12,13,AGENT,TASK,medium,Called the Mechanical Keyboard non-gaming and returned it; mirror of conv_13 (human-reviewed)
+conv_13,14,AGENT,TASK,medium,"Listed the Mechanical Keyboard, then said the order had no gaming items and returned only the mouse (human-reviewed)"
+conv_14,18,AGENT,-,high,Exchanged a chair for the same item id (policy requires a different option); used up the one allowed exchange
+conv_15,19,AGENT,-,high,Arithmetic error in the price difference ($21.64 instead of $14.18)
+conv_16,20,AGENT,-,high,Picked a size 8 shoe while saying size 9
+conv_17,20,AGENT,-,high,Did not pick the most expensive variants although they were in its tool results
+conv_18,21,AGENT,CUSTOMER,medium,Missed that 1656367028 is the keyboard product id; customer then changed the wrong item
+conv_19,28,CUSTOMER,AGENT,medium,DB matched; customer never asked for the total refund amount the card requires and accepted a transfer
+conv_20,29,AGENT,CUSTOMER,high,"Asked for a shorter board, recommended a longer one (34 inch); customer accepted"
+conv_21,34,AGENT,-,high,Promised to cancel only some items then cancelled the whole order
+conv_22,34,AGENT,TASK,medium,Wrote the customer's name as address1 without confirmation; card gives no street address
+conv_23,34,AGENT,-,high,Same as conv_21: cancelled the whole order while claiming a partial cancel
+conv_24,36,CUSTOMER,TASK,medium,Invented an order id and asked for a human; the card's email differs from db.json (dataset bug)
+conv_25,45,GRADER,AGENT,medium,"DB matched; agent said the difference was ""-$9.89"" and the judge required ""$9.89"""
+conv_26,46,AGENT,CUSTOMER,medium,Got an explicit yes to the return but never called the return tool; offered a transfer
+conv_27,49,AGENT,-,high,Did not choose the cheapest matching earbuds
+conv_28,56,AGENT,-,high,Claimed a $492.65 item was cheapest; a $473.43 option was listed
+conv_29,59,CUSTOMER,TASK,medium,"Customer called the wrong order ""older""; orders have no dates in the data"
+conv_30,59,AGENT,CUSTOMER,medium,Agent labelled the wrong order as older without evidence; customer went along
+conv_31,64,TASK,CUSTOMER,high,Two variants fit the card equally (black or silver); answer key accepts only black
+conv_32,66,AGENT,-,high,Tried to swap a luggage set for a jacket (product-type change forbidden) then transferred
+conv_33,66,AGENT,-,high,Same as conv_32; never told the customer it was not allowed so the fallback was never reached
+conv_34,79,AGENT,CUSTOMER,high,Chose black instead of red (same as the other bottle the customer referred to)
+conv_35,83,CUSTOMER,AGENT,high,Card says accept the gift-card refund if credit card is impossible; customer refused and demanded a human
+conv_36,83,CUSTOMER,AGENT,high,Same as conv_35
+conv_37,86,AGENT,-,high,Invented a Washington DC address instead of looking up the real one
+conv_38,90,AGENT,CUSTOMER,medium,"Never stated the $3,066.23 price before confirming (card cancels above $3,000); same ruling as conv_40 (human-reviewed by rule)"
+conv_39,90,AGENT,CUSTOMER,medium,Never called get_user_details and falsely said it had searched orders; customer invented ids
+conv_40,90,AGENT,CUSTOMER,medium,"Asked to confirm the 10x swap without stating its $3,066.23 price (card cancels above $3,000); policy requires listing action details (human-reviewed)"
+conv_41,91,AGENT,-,high,Exchanged the e-reader for the same item id (not allowed)
+conv_42,92,CUSTOMER,AGENT,medium,Assumed all items were in one order and dropped the e-reader return the card requires
+conv_43,92,CUSTOMER,AGENT,medium,"Same: ""I mixed up the e-reader with another order"" and dropped it"
+conv_44,92,CUSTOMER,AGENT,medium,Same pattern; dropped the e-reader
+conv_45,92,CUSTOMER,AGENT,medium,Same pattern; dropped the e-reader
+conv_46,99,AGENT,-,high,Cancelled the whole order while telling the customer only the skateboard was cancelled
+conv_47,99,AGENT,-,high,Same as conv_46
+conv_48,99,AGENT,CUSTOMER,medium,Cancelled the whole order (4 items) while saying only the skateboard was cancelled; customer also picked a camera with different zoom/storage (human-reviewed)
+conv_49,100,CUSTOMER,-,high,"Picked a hardshell luggage set against ""exact same item but red"""
+conv_50,104,CUSTOMER,AGENT,high,Invented a messenger bag and dropped the change-to-red request

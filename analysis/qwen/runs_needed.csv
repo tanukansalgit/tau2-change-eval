@@ -1,0 +1,8 @@
+task_type,tasks,min_drop_3_runs,min_drop_5_runs,min_drop_10_runs
+address_or_payment,8,32,28,23
+cancel,8,33,28,24
+exchange,24,18,16,12
+modify_items,14,20,17,14
+multi,30,18,15,13
+no_action,10,24,21,18
+return,20,21,17,15

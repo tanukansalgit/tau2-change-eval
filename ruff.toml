@@ -1,0 +1,9 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP"]
+
+[lint.per-file-ignores]
+# Change texts stay on one line each so they can be matched verbatim against changes/CHANGES.md.
+"run_change.py" = ["E501"]

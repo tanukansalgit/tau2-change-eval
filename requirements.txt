@@ -1,0 +1,3 @@
+# Analysis and figures (Python 3.12). Rerunning conversations also needs τ-bench v2.0.0.
+numpy==2.5.5
+matplotlib==3.10.7

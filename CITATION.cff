@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Did My Change Break the Agent? How Often Single-Run Testing Gets It Wrong"
+authors:
+  - family-names: Kansal
+    given-names: Tanu
+license: MIT
+date-released: 2026-12-27

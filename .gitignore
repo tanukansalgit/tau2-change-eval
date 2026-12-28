@@ -1,0 +1,15 @@
+# Full conversations are distributed separately (see README)
+runs/*/round-*.json
+runs/*/*.backup.json
+*.log
+
+# Secrets and local files
+.env
+__pycache__/
+.DS_Store
+.ruff_cache/
+
+# Raw data and backups
+*.backup.json
+runs/qwen-backups/
+runs/checks/
