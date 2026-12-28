@@ -22,8 +22,8 @@ Testing Gets It Wrong* by Tanu Kansal.
   these about 5% of the time even with 10 runs, no better than its false-alarm rate.
 - **Testing every task type catches them.** A simple sequential gate, with false blocks near 5%,
   caught planted 17–19-point drops in the larger task types 96–100% of the time within 10 runs.
-- **Predictions did not help.** None of 16 advance predictions about which task type a change would
-  affect was confirmed.
+- **Test every type, not just the ones you expect to change.** None of 16 advance predictions about which
+  task type a change would affect could be confirmed at this sample size.
 - **Effects may not transfer between models.** Removing one policy rule helped gpt-4.1-mini by 3.5
   points and hurt Qwen-3-32B by 5.4.
 
